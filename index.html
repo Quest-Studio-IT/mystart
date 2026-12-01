@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- Файл: index.html (корень репозитория Quest-Studio-IT/mystart) -->
+<!-- Витрина приложения «Мой Старт»: описание, скриншоты, ссылки на релизы и политику. -->
+<!-- Версия приложения НЕ зашита: кнопка ведёт на /releases/latest — обновлять страницу при новых релизах не нужно. -->
+<!-- Без внешних зависимостей, шрифтов и счётчиков (соответствует политике конфиденциальности). -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мой Старт — календарь твоих побед</title>
+    <meta name="description" content="Личный дневник и календарь спортивных событий: забеги, трейлы, заплывы, велогонки. Импорт из RussiaRunning и WorldRun, чек-листы, статистика. Данные — только на телефоне.">
+    <meta property="og:title" content="Мой Старт — календарь твоих побед">
+    <meta property="og:description" content="Календарь стартов, нагрудные номера, результаты и чек-листы.">
+    <meta property="og:image" content="assets/icon_512.webp">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/webp" href="assets/icon_512.webp">
+    <style>
+        body {
+            margin: 0;
+            background: #FFF8F2;
+            color: #2E2A26;
+            font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+        a { color: #E8743A; }
+        .hero {
+            display: flex; gap: 24px; align-items: flex-start;
+            background: #FFFFFF; border: 1px solid #E8DED2;
+            border-radius: 20px; padding: 24px;
+        }
+        .logo { width: 96px; height: 96px; border-radius: 22px; border: 1px solid #E8DED2; flex: none; }
+        .kicker { margin: 0; color: #6A5F58; font-size: 13px; }
+        h1 { margin: 4px 0 0; font-size: 34px; line-height: 1.15; }
+        .tagline { margin: 2px 0 10px; color: #E8743A; font-weight: 600; }
+        .lead { margin: 0 0 12px; }
+        .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+        .badges span {
+            background: #FFF8F2; border: 1px solid #E8DED2;
+            border-radius: 50px; padding: 4px 12px; font-size: 13px; color: #6A5F58;
+        }
+        .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn { display: inline-block; padding: 12px 22px; border-radius: 50px; text-decoration: none; font-weight: 600; }
+        .btn-primary { background: linear-gradient(135deg, #F09B6A, #7FB8A8); color: #2A1810; }
+        .btn-secondary { background: #FFFFFF; border: 1.5px solid #E8743A; color: #E8743A; }
+        .hint { margin: 12px 0 0; font-size: 13px; color: #6A5F58; }
+        section { margin-top: 28px; }
+        h2 { font-size: 22px; margin: 0 0 12px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+        .card { background: #FFFFFF; border: 1px solid #E8DED2; border-radius: 14px; padding: 16px 18px; }
+        .card h3 { margin: 0 0 8px; font-size: 16px; }
+        .card p { margin: 0 0 8px; }
+        .card p:last-child { margin-bottom: 0; }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .gallery figure {
+            margin: 0;
+            background: #FFFFFF;
+            border: 1px solid #E8DED2;
+            border-radius: 14px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            background: #F5EFE8;
+        }
+        ol { margin: 0; padding-left: 20px; }
+        li { margin-bottom: 6px; }
+        footer { margin-top: 32px; text-align: center; color: #6A5F58; font-size: 14px; }
+        @media (max-width: 900px) {
+            .gallery { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .hero { flex-direction: column; align-items: center; text-align: center; }
+            .badges, .cta { justify-content: center; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media print {
+            body { background: #FFFFFF; }
+            section { border: none; padding: 8px 0; }
+            .gallery { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<main class="wrap">
+
+    <header class="hero">
+        <img class="logo" src="assets/icon_512.webp" alt="Иконка приложения Мой Старт"
+             onerror="this.style.display='none'">
+        <div>
+            <p class="kicker">Android-приложение</p>
+            <h1>Мой Старт</h1>
+            <p class="tagline">Календарь твоих побед</p>
+            <p class="lead">
+                Личный дневник и календарь спортивных событий: забеги, трейлы, заплывы,
+                велогонки и лыжные гонки. Планируй старты, храни историю результатов
+                и следи за прогрессом.
+            </p>
+            <div class="badges">
+                <span>Android 8.0+</span>
+                <span>Без рекламы и аналитики</span>
+                <span>Данные — только на телефоне</span>
+            </div>
+            <div class="cta">
+                <a class="btn btn-primary" href="https://github.com/Quest-Studio-IT/mystart/releases/latest">Скачать APK · последний релиз</a>
+                <a class="btn btn-secondary" href="https://www.rustore.ru/catalog/app/ru.mystart.run">Открыть в RuStore</a>
+            </div>
+            <p class="hint">
+                RuStore — основной канал: установка и автообновления.
+                APK из Releases — для прямой установки и тестеров.
+            </p>
+        </div>
+    </header>
+
+    <section aria-labelledby="features">
+        <h2 id="features">Возможности</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>📅 Календарь событий</h3>
+                <p>Все старты в одном месте: предстоящие наверху, прошедшие ниже. Фильтры по году, виду спорта и формату — серия, ежегодное, одиночное, онлайн.</p>
+            </div>
+            <div class="card">
+                <h3>📥 Импорт событий</h3>
+                <p>Загружай свои регистрации из RussiaRunning и WorldRun.online или заполняй карточку по ссылке с reg.place, probeg.org, get.run и других сайтов стартов.</p>
+            </div>
+            <div class="card">
+                <h3>🎽 Нагрудные номера</h3>
+                <p>Сохраняй номера участников. «Красивые» номера распознаются автоматически и превращаются в коллекционные карточки.</p>
+            </div>
+            <div class="card">
+                <h3>📈 Результаты и статистика</h3>
+                <p>Вводи время финиша — приложение посчитает темп, личные рекорды и средние показатели по дистанциям. Формат времени — ЧЧ:ММ:СС.</p>
+            </div>
+            <div class="card">
+                <h3>🔮 Прогноз</h3>
+                <p>Оценка времени на новой дистанции по известному результату: пять формул, включая VDOT.</p>
+            </div>
+            <div class="card">
+                <h3>✅ Чек-листы</h3>
+                <p>Для каждого события — список вещей: документы, экипировка, питание. Режим сборов увеличивает шрифт и чекбоксы.</p>
+            </div>
+            <div class="card">
+                <h3>🔔 Напоминания</h3>
+                <p>За 30, 14, 7, 3 и 1 день до старта и в день события. Могут учитывать несобранные пункты чек-листа.</p>
+            </div>
+            <div class="card">
+                <h3>💾 Резервная копия и экспорт</h3>
+                <p>Все данные — в файл JSON, история результатов — в CSV для Excel. Копию создаёшь ты сам, куда захочешь.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="screens">
+        <div class="gallery">
+            <figure>
+                <img src="assets/screen_01.webp" alt="Старт" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_02.webp" alt="Главный экран" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_03.webp" alt="Главный экран" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_04.webp" alt="Новое событие" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_05.webp" alt="Новое событие" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_06.webp" alt="Карточка события" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_07.webp" alt="Календарь событий" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_08.webp" alt="Статистика" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_09.webp" alt="Статистика" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_10.webp" alt="Статистика" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_11.webp" alt="Профиль" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_12.webp" alt="Настройки" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_13.webp" alt="Настройки" loading="lazy">
+            </figure>
+            <figure>
+                <img src="assets/screen_14.webp" alt="Настройки" loading="lazy">
+            </figure>
+        </div>
+    </section>
+
+    <section aria-labelledby="privacy">
+        <h2 id="privacy">Приватность</h2>
+        <div class="card">
+            <p>
+                Все данные хранятся только на вашем телефоне. Регистрации нет, аналитики и трекеров нет.
+                В интернет приложение выходит только по вашему действию — при импорте событий
+                и переходе по ссылкам. Резервная копия создаётся вручную в файл, который вы
+                сохраняете туда, куда хотите.
+            </p>
+            <p><a href="privacy.html">Политика конфиденциальности</a> · редакция от 29.11.2026</p>
+        </div>
+    </section>
+
+    <section aria-labelledby="install">
+        <h2 id="install">Как установить</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Через RuStore (рекомендуется)</h3>
+                <ol>
+                    <li>Открой карточку «Мой Старт» в RuStore.</li>
+                    <li>Нажми «Установить» — обновления приходят автоматически.</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h3>Напрямую из APK</h3>
+                <ol>
+                    <li>Скачай последний APK из <a href="https://github.com/Quest-Studio-IT/mystart/releases/latest">Releases</a>.</li>
+                    <li>Разреши установку из этого источника и открой файл. Обновления — вручную, поверх предыдущей версии.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="support">
+        <h2 id="support">Поддержка</h2>
+        <div class="card">
+            <p>Вопросы, ошибки и идеи: <a href="mailto:hi.mystart@mail.ru">hi.mystart@mail.ru</a></p>
+            <p>
+                Все версии: <a href="https://github.com/Quest-Studio-IT/mystart/releases">Releases</a> ·
+                Репозиторий проекта: <a href="https://github.com/Quest-Studio-IT/mystart">GitHub</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026, ИП Червоный ·
+        <a href="privacy.html">Политика конфиденциальности</a> ·
+        <a href="mailto:hi.mystart@mail.ru">hi.mystart@mail.ru</a>
+    </footer>
+
+</main>
+</body>
+</html>
